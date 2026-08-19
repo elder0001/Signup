@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up Page</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="theBox">
+      <h3
+        style="
+          font-family: Verdana, Geneva, Tahoma, sans-serif;
+          font-size: 25px;
+          text-align: center;
+          margin-top: -30px;
+        "
+      >
+        Sign Up
+      </h3>
+      <form id="forms">
+        <label for="Name">Name</label>
+        <input type="text" id="nameInput" placeholder="Enter FullName " />
+        <label for="email">Email</label>
+        <input type="email" id="emailInput" placeholder="enter email" />
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="enter password"
+        />
+        <label for="confirm password">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm password"
+        />
+        <div class="terms">
+          <input type="checkbox" id="termsCheckbox" class="termsCb" />
+          <label for="termsCheckbox">I agree to the Terms and Conditions</label>
+        </div>
+        <button type="submit" class="login" id="signupButton">
+          <b>Sign Up</b>
+        </button>
+      </form>
+      <div class="or">
+        <hr />
+        <span>or</span>
+        <hr />
+      </div>
+      <button class="goggleButton">Continue with Goggle</button>
+    </div>
+  </body>
+</html>
+<script>
+  let memory = [];
+  let nameInput = document.getElementById("nameInput");
+  let emailInput = document.getElementById("emailInput");
+  let passwordInput = document.getElementById("passwordInput");
+  let confirmPassword = document.getElementById("confirmPassword");
+  let termsCheckbox = document.getElementById("termsCheckbox");
+  let forms = document.getElementById("forms");
+  forms.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let name = nameInput.value;
+    let email = emailInput.value;
+    let password = passwordInput.value;
+    let confirmed = confirmPassword.value;
+    let checkbox = termsCheckbox.checked;
+    if (!name || !email || !password || !confirmed || !checkbox) {
+      alert("Your informations are not complete");
+    } else if (password !== confirmed) {
+      alert("Passwords do not match");
+    } else {
+      let storage = memory.some(function (user) {
+        return user.email === email;
+      });
+      if (storage == true) {
+        alert("E-mail has been used");
+      } else {
+        let user = {
+          name: name,
+          email: email,
+          password: password,
+        };
+        memory.push(user);
+        alert("Sign Up Successful");
+      }
+    }
+   
+  });
+</script>
